@@ -1,13 +1,16 @@
+
 # Ex.no.8-Building-a-Simple-College-Admission-Chatbot
 ## Aim :
  To design, implement and test a simple rule-based chatbot in Python that answers frequently asked questions related to college admissions, such as courses offered, eligibility criteria, fees, application process, required documents, important dates, hostel facilities and contact details.
 ### Introduction
 A chatbot is a software application that simulates a conversation with a human user, typically through text. A rule-based (or pattern-matching) chatbot works by comparing the user's message against a predefined set of keywords or patterns and returning a suitable pre-written response. It does not require large training datasets or heavy computation, which makes it an easy and beginner-friendly starting point for understanding how conversational AI systems are built. In this experiment, a College Admission Chatbot is developed to act as a virtual help-desk assistant that instantly answers common queries asked by prospective students.
-### Procedure
+
+## Procedure
 
 ### Step 1: Import the Required Library
 
-Import the regular expression library to identify keywords in user input.
+- Import the `re` module for regular expression operations.
+- Regular expressions are used to extract words from the user's input.
 
 ```python
 import re
@@ -15,9 +18,13 @@ import re
 
 ### Step 2: Create the Knowledge Base
 
-Create a dictionary containing keywords and corresponding responses for different college admission queries.
+- Create a Python dictionary containing frequently asked questions and responses.
+- Store related keywords as tuples.
+- Associate each tuple with a predefined response.
+- Include admission-related topics such as entrance examinations, lateral entry, internships, placements and campus facilities.
 
 ```python
+# Knowledge Base
 faq = {
     ("hi", "hello"): "Welcome to the College Admission Help Desk!",
     ("visit", "campus"): "Campus tours can be arranged through the admission office.",
@@ -37,9 +44,14 @@ faq = {
 
 ### Step 3: Define the Chatbot Response Function
 
-Convert the user input into lowercase words, match them with the knowledge base, and return the corresponding response. If no keyword matches, return a default response.
+- Convert the user's question into lowercase.
+- Extract individual words using the regular expression `\w+`.
+- Compare the extracted words with the keywords in the knowledge base.
+- Return the first matching response.
+- Provide a default response if no matching keyword is found.
 
 ```python
+# Response Function
 def chatbot(question):
     words = re.findall(r'\w+', question.lower())
 
@@ -50,11 +62,13 @@ def chatbot(question):
     return "Sorry, please ask a question about college admissions."
 ```
 
-### Step 4: Create Sample Queries
+### Step 4: Define Sample Queries
 
-Define a list of sample questions to test the chatbot's responses.
+- Create a list of sample admission-related questions.
+- Include different types of queries to test the chatbot's response mechanism.
 
 ```python
+# Sample Queries
 questions = [
     "Hello",
     "Can I visit the campus?",
@@ -74,34 +88,41 @@ questions = [
 
 ### Step 5: Test the Chatbot
 
-Run the sample questions through the chatbot and display the responses.
+- Iterate through the list of sample questions.
+- Pass each question to the chatbot function.
+- Display the user's question and the corresponding chatbot response.
+- Verify the keyword-matching mechanism.
 
 ```python
-print("--- Running Sample Queries ---")
-
 for q in questions:
     print("You:", q)
     print("Bot:", chatbot(q), "\n")
 ```
 
-### Step 6: Implement Interactive Conversation
+### Step 6: Implement Interactive Chat
 
-Allow the user to enter questions and receive responses continuously. Terminate the conversation when the user enters 'bye' or 'exit'.
+- Use a while loop to continuously accept user input.
+- Pass the entered question to the chatbot function.
+- Display the generated response.
+- Terminate the conversation when the user enters `bye`, `exit` or `quit`.
 
 ```python
-print("--- College Admission Chatbot ---")
-print("Type 'bye' to exit")
+# Interactive Chat
+print("College Admission Chatbot (Type bye to exit)")
 
 while True:
     q = input("You: ")
     print("Bot:", chatbot(q))
 
-    if q.lower().strip() in ["bye", "exit"]:
+    if q.lower().strip() in ["bye", "exit", "quit"]:
         break
 ```
+
+---
+
 ### Sample Conversation Output 
 
-<img width="1907" height="1031" alt="image" src="https://github.com/user-attachments/assets/62658164-e04a-4dd0-aa68-45be85ad9847" />
+<img width="551" height="712" alt="Screenshot 2026-12-21 014107" src="https://github.com/user-attachments/assets/98d59b9f-25a1-40ab-9820-be7dff745f8c" />
 
 
 
