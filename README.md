@@ -8,7 +8,12 @@ A chatbot is a software application that simulates a conversation with a human u
 ●	re – Python's regular expression module, used to search for keyword patterns inside the user's message.
 ●	random – used to randomly pick one response when more than one reply is available for the same intent, so the chatbot does not sound repetitive.
 
-<img width="605" height="37" alt="image" src="https://github.com/user-attachments/assets/5d19fe62-e644-4676-805b-2fe23826e1da" />
+```
+import re
+import random
+```
+
+
 
 
 ### Step 2: Design the Knowledge Base (Intents and Responses)
@@ -74,6 +79,11 @@ Output
 ### Sample Conversation Output 
 
 <img width="1907" height="1031" alt="image" src="https://github.com/user-attachments/assets/62658164-e04a-4dd0-aa68-45be85ad9847" />
+
+
+
+OUTPUT LINK: https://colab.research.google.com/drive/104O9HzTbdlcDudc5Bv2EiWo0LvPIUoFK?usp=sharing
+
 
 ## Conclusion
 Thus, a simple rule-based College Admission Chatbot was successfully designed, implemented and tested using Python. The chatbot uses a keyword/pattern-based knowledge base to identify the intent behind a user's question and responds with an appropriate, pre-defined answer covering courses, eligibility, fees, application process, documents, dates, hostel and contact information. The experiment demonstrates the fundamental building blocks — knowledge base design, intent matching and response generation — on which more advanced NLP-based and AI-based chatbots are built.
