@@ -4,78 +4,101 @@
 ### Introduction
 A chatbot is a software application that simulates a conversation with a human user, typically through text. A rule-based (or pattern-matching) chatbot works by comparing the user's message against a predefined set of keywords or patterns and returning a suitable pre-written response. It does not require large training datasets or heavy computation, which makes it an easy and beginner-friendly starting point for understanding how conversational AI systems are built. In this experiment, a College Admission Chatbot is developed to act as a virtual help-desk assistant that instantly answers common queries asked by prospective students.
 ### Procedure
-### Step 1: Import Required Libraries
-●	re – Python's regular expression module, used to search for keyword patterns inside the user's message.
-●	random – used to randomly pick one response when more than one reply is available for the same intent, so the chatbot does not sound repetitive.
 
-```
+### Step 1: Import the Required Library
+
+Import the regular expression library to identify keywords in user input.
+
+```python
 import re
-import random
 ```
 
+### Step 2: Create the Knowledge Base
 
+Create a dictionary containing keywords and corresponding responses for different college admission queries.
 
+```python
+faq = {
+    ("hi", "hello"): "Welcome to the College Admission Help Desk!",
+    ("visit", "campus"): "Campus tours can be arranged through the admission office.",
+    ("lateral", "diploma"): "Diploma graduates can apply for second-year admission.",
+    ("entrance", "exam"): "Entrance requirements depend on the selected programme.",
+    ("internship", "internships"): "Internship assistance is provided through the placement cell.",
+    ("installment", "installments"): "Contact the accounts department for installment options.",
+    ("branch", "change"): "Branch changes depend on seat availability.",
+    ("research", "laboratories"): "Specialised laboratories are available for student projects.",
+    ("club", "clubs"): "Technical, cultural, literary and sports clubs are available.",
+    ("placement", "training"): "Aptitude and technical interview training are provided.",
+    ("cancel", "refund"): "Cancellation follows the college refund policy.",
+    ("thanks", "thank"): "Happy to help!",
+    ("bye", "exit"): "Goodbye! Wishing you a successful academic journey."
+}
+```
 
-### Step 2: Design the Knowledge Base (Intents and Responses)
-●	The knowledge base is stored as a Python dictionary, where every key is an intent (topic) such as courses, eligibility, fees or hostel.
-●	Each intent stores a list of patterns (keywords/phrases likely to appear in a user's question) and a list of possible responses.
-●	Organising the data this way makes the chatbot easy to extend — a new admission topic can be added simply by adding one more entry to the dictionary.
+### Step 3: Define the Chatbot Response Function
 
+Convert the user input into lowercase words, match them with the knowledge base, and return the corresponding response. If no keyword matches, return a default response.
 
-<img width="642" height="222" alt="image" src="https://github.com/user-attachments/assets/146afc71-fa16-4c84-a959-c91bbc2842eb" />
+```python
+def chatbot(question):
+    words = re.findall(r'\w+', question.lower())
 
+    for keywords, answer in faq.items():
+        if any(word in words for word in keywords):
+            return answer
 
-<img width="618" height="359" alt="image" src="https://github.com/user-attachments/assets/6b976de7-7dce-4418-a526-d25b31c66e79" />
+    return "Sorry, please ask a question about college admissions."
+```
 
+### Step 4: Create Sample Queries
 
-Knowledge Base Summary
-The table below summarises the complete knowledge base used by the chatbot:
+Define a list of sample questions to test the chatbot's responses.
 
+```python
+questions = [
+    "Hello",
+    "Can I visit the campus?",
+    "Is lateral entry available?",
+    "Is an entrance exam compulsory?",
+    "Are internships provided?",
+    "Can I pay in installments?",
+    "Can I change my branch?",
+    "Are there research laboratories?",
+    "What clubs are available?",
+    "Is placement training available?",
+    "Can I cancel my admission?",
+    "Thank you",
+    "Bye"
+]
+```
 
-<img width="669" height="403" alt="image" src="https://github.com/user-attachments/assets/991481a9-e6a3-4ce8-a3d0-2f07c4c7adf2" />
+### Step 5: Test the Chatbot
 
+Run the sample questions through the chatbot and display the responses.
 
-### Step 3: Function to Match User Input to an Intent
-●	Converts the user's sentence to lower case so that matching is not case-sensitive.
-●	re.search() scans the message for each pattern of every intent; the first intent whose pattern is found is returned.
-●	If no pattern matches any intent, the function returns None so the fallback response can be used.
+```python
+print("--- Running Sample Queries ---")
 
+for q in questions:
+    print("You:", q)
+    print("Bot:", chatbot(q), "\n")
+```
 
-<img width="632" height="115" alt="image" src="https://github.com/user-attachments/assets/b4e8db5f-7e9c-4e48-9aeb-82d4c9e43097" />
+### Step 6: Implement Interactive Conversation
 
+Allow the user to enter questions and receive responses continuously. Terminate the conversation when the user enters 'bye' or 'exit'.
 
-### Step 4: Define the Chatbot Response Function
-●	Calls match_intent() to identify what the user is asking about.
-●	random.choice() picks one response from the matched intent's response list.
-●	Returns a fallback message when the intent could not be identified, instead of leaving the user without a reply.
+```python
+print("--- College Admission Chatbot ---")
+print("Type 'bye' to exit")
 
+while True:
+    q = input("You: ")
+    print("Bot:", chatbot(q))
 
-<img width="623" height="95" alt="image" src="https://github.com/user-attachments/assets/ab6895ac-bba4-4e66-9c51-cacf8d828286" />
-
-
-### Step 5: Build the Interactive Conversation Loop
-●	input() continuously reads the user's message from the console.
-●	get_response() generates the reply for every message typed by the user.
-●	The loop ends automatically once the matched intent is “goodbye” (e.g. the user types bye / exit / quit).
-
-
-<img width="632" height="126" alt="image" src="https://github.com/user-attachments/assets/ae562d77-2461-4bed-b4c1-461b1cea5728" />
-
-
-### Step 6: Test the Chatbot with Sample Queries
-●	A list of realistic sample questions is used to automatically test every intent in the knowledge base.
-●	Each query and the chatbot's corresponding reply are printed, which makes it easy to verify that every category of question is answered correctly.
-
-
-<img width="622" height="113" alt="image" src="https://github.com/user-attachments/assets/4fdb6b4b-c684-4033-94e1-0d51fa19e99b" />
-
-
-<img width="583" height="251" alt="image" src="https://github.com/user-attachments/assets/2ba37096-9575-4164-b4c3-ebca74ca9aab" />
-
-
-### Step 7: Run the Chatbot
-The complete script is executed in Python. Since input() cannot be used for automated testing, the sample_queries list from Step 6 is run first to validate every intent; the same get_response() function also powers the live chat() loop for real-time conversation with a user. The output produced on running the program is shown below.
-Output
+    if q.lower().strip() in ["bye", "exit"]:
+        break
+```
 ### Sample Conversation Output 
 
 <img width="1907" height="1031" alt="image" src="https://github.com/user-attachments/assets/62658164-e04a-4dd0-aa68-45be85ad9847" />
